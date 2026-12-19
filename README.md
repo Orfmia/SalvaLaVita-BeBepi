@@ -30,10 +30,12 @@ Quando la nonnina in difficoltà preme il telecomando, i familiari ricevono subi
 
 1. L'anziano preme il pulsante del telecomando RF 433 MHz.
 2. Il ricevitore chiude il contatto del suo relè.
-3. L'ESP8266 rileva il contatto sul pin **GPIO4 (D2)**, lo filtra (debounce 50 ms) e legge l'ora via NTP.
-4. Invia una notifica **Pushover con priorità 2 (emergenza)**: viene ripetuta ogni 2 minuti fino a conferma, per 10 minuti al massimo. Se l'invio fallisce (es. internet momentaneamente assente) il firmware ritenta ogni 10 secondi per 10 minuti.
-5. Pubblica `1` sul topic MQTT (e `0` al ritorno a riposo), con messaggio *retained*. Se il broker è offline, l'allarme viene pubblicato appena torna raggiungibile.
-6. Home Assistant vede il sensore passare a `on` e lancia l'automazione (notifica + voce).
+   Telecomando e ricevitore possono essere acquistati per meno di 10€ su Aliexpress Amazon ecc.
+   ![Telecomandi e ricevitore RF con relè](docs/immagini/Telecomando_E_Ricevitore.png)
+4. L'ESP8266 rileva il contatto sul pin **GPIO4 (D2)**, lo filtra (debounce 50 ms) e legge l'ora via NTP.
+5. Invia una notifica **Pushover con priorità 2 (emergenza)**: viene ripetuta ogni 2 minuti fino a conferma, per 10 minuti al massimo. Se l'invio fallisce (es. internet momentaneamente assente) il firmware ritenta ogni 10 secondi per 10 minuti.
+6. Pubblica `1` sul topic MQTT (e `0` al ritorno a riposo), con messaggio *retained*. Se il broker è offline, l'allarme viene pubblicato appena torna raggiungibile.
+7. Home Assistant vede il sensore passare a `on` e lancia l'automazione (notifica + voce).
 
 I due canali sono indipendenti: se internet non funziona l'allarme arriva comunque tramite MQTT/Home Assistant in rete locale; se Home Assistant è spento arriva comunque Pushover.
 
