@@ -1,0 +1,30 @@
+# Automazione Home Assistant: si attiva quando il sensore "Allarme Olga" passa da off a on.
+# Importala da Impostazioni -> Automazioni e scene -> ... -> Modifica in YAML.
+alias: Allarme Olga
+description: Notifica sul telefono e annuncio vocale in caso di richiesta di aiuto
+triggers:
+  - entity_id:
+      - binary_sensor.allarme_olga
+    from:
+      - "off"
+    to:
+      - "on"
+    trigger: state
+conditions: []
+actions:
+  # 1) Notifica ad alta priorita' sulle app Home Assistant Companion.
+  #    Se hai piu' telefoni, usa notify.mobile_app_<nome_telefono> per scegliere i destinatari.
+  - data:
+      title: ⚠️ ALLARME OLGA
+      message: Attenzione! Segnalata richiesta di intervento in emergenza da Olga!
+      data:
+        priority: high
+        ttl: 0
+        importance: high
+    action: notify.notify
+  # 2) Annuncio vocale sullo smart speaker (sostituisci con il tuo media_player).
+  - data:
+      entity_id: media_player.cucina
+      message: Attenzione! Segnalata richiesta di intervento in emergenza da Olga!
+    action: tts.google_say
+mode: single

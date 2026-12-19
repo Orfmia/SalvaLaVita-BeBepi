@@ -1,0 +1,12 @@
+# Da aggiungere a configuration.yaml (il broker MQTT si configura dall'integrazione MQTT
+# in Impostazioni -> Dispositivi e servizi, non piu' in questo file).
+# Il state_topic deve essere IDENTICO al "Topic Stato" del firmware (compresa la "/" finale).
+mqtt:
+  binary_sensor:
+    - name: "Allarme Olga"          # genera l'entita' binary_sensor.allarme_olga
+      unique_id: "allarme_olga_binary"
+      state_topic: "casa/allarmeolga/stato/"
+      payload_on: "1"
+      payload_off: "0"
+      device_class: safety
+      qos: 1
