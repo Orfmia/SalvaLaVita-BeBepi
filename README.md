@@ -14,7 +14,7 @@ Quando Olga preme il telecomando, i familiari ricevono subito una notifica di em
 
 ## Come funziona
 
-![Il dispositivo assemblato: ricevitore RF con relè, NodeMCU e telecomando](docs/immagini/SalvaLaVita_BeBepi2.jpeg)
+![Il dispositivo assemblato: ricevitore RF con relè, NodeMCU e telecomando](docs/immagini/SalvaLaVita_BeBepi3.jpeg)
 
 ```
 [Telecomando 433 MHz] → [Ricevitore RF con relè] → [ESP8266 (NodeMCU)]
