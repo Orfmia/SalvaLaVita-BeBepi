@@ -1,0 +1,20 @@
+// ============================================================
+//  Copia questo file in "segreti.h" (nella stessa cartella) e
+//  inserisci i tuoi valori. "segreti.h" e' nel .gitignore:
+//  NON va mai pubblicato su GitHub.
+// ============================================================
+#pragma once
+
+// Broker MQTT (es. Mosquitto)
+#define DEFAULT_MQTT_SERVER   "192.168.1.30"
+#define DEFAULT_MQTT_USER     "utente_mqtt"
+#define DEFAULT_MQTT_PASS     "password_mqtt"
+#define DEFAULT_MQTT_TOPIC    "casa/allarmeolga/stato/"   // max 50 caratteri
+
+// Pushover (https://pushover.net): API Token dell'applicazione e User Key dell'account (30 caratteri ciascuno)
+#define DEFAULT_PUSH_TOKEN    "INSERISCI_API_TOKEN"
+#define DEFAULT_PUSH_USER     "INSERISCI_USER_KEY"
+
+// Nomi dei dispositivi Pushover che devono ricevere l'allarme, separati da virgola
+// (lasciare "" per inviare a tutti i dispositivi dell'account)
+#define DEFAULT_PUSH_DEVICES  "telefono_1,telefono_2"
