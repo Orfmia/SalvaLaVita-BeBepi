@@ -1,14 +1,14 @@
-# 🚨 AllarmeOlga
+# 🚨 Allarme Nonna Olga
 
 *Versione firmware attuale: **A015** — vedi [CHANGELOG](CHANGELOG.md).*
 
 **Pulsante di emergenza wireless per persone che hanno bisogno di assistenza, basato su ESP8266, Pushover, MQTT e Home Assistant.**
 
-Quando Olga preme il telecomando, i familiari ricevono subito una notifica di emergenza sul telefono (anche con la suoneria in silenzioso) e, se è presente Home Assistant, un annuncio vocale in casa.
+Quando la nonnina in difficoltà preme il telecomando, i familiari ricevono subito una notifica di emergenza sul telefono (anche con la suoneria in silenzioso) e, se è presente Home Assistant, un annuncio vocale in casa.
 
 ![Il dispositivo assemblato: ricevitore RF con relè, NodeMCU e telecomando](docs/immagini/foto-dispositivo.png)
 
-> ⚠️ **Avvertenza importante.** AllarmeOlga è un progetto amatoriale, pensato come *ausilio* alla sicurezza. **Non è un dispositivo medico certificato** e non sostituisce servizi di teleassistenza o di emergenza professionali. Vedi [Limiti e sicurezza](#limiti-e-sicurezza).
+> ⚠️ **Avvertenza importante.** AllarmeNonna è un progetto amatoriale, pensato come *ausilio* alla sicurezza. **Non è un dispositivo medico certificato** e non sostituisce servizi di teleassistenza o di emergenza professionali. Vedi [Limiti e sicurezza](#limiti-e-sicurezza).
 
 ---
 
@@ -28,7 +28,7 @@ Quando Olga preme il telecomando, i familiari ricevono subito una notifica di em
                                                                 └─ annuncio vocale (TTS)
 ```
 
-1. Olga preme il pulsante del telecomando RF 433 MHz.
+1. L'anziano preme il pulsante del telecomando RF 433 MHz.
 2. Il ricevitore chiude il contatto del suo relè.
 3. L'ESP8266 rileva il contatto sul pin **GPIO4 (D2)**, lo filtra (debounce 50 ms) e legge l'ora via NTP.
 4. Invia una notifica **Pushover con priorità 2 (emergenza)**: viene ripetuta ogni 2 minuti fino a conferma, per 10 minuti al massimo. Se l'invio fallisce (es. internet momentaneamente assente) il firmware ritenta ogni 10 secondi per 10 minuti.
