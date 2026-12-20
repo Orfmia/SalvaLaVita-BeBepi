@@ -87,7 +87,7 @@ Segnalazioni e miglioramenti sono benvenuti: apri una *issue* o una *pull reques
 
 Rilasciato con licenza [GNU GPL versione 2](LICENSE) © 2025 Giuseppe Mian.
 
-Il firmware include `Pushover.cpp/.h`, una libreria Pushover di terze parti distribuita con licenza GPL 2.0 e adattata per questo progetto (vedi [note](docs/LIMITI_E_PROBLEMI_NOTI.md#origine-della-libreria-pushover)). Poiché il firmware completo la incorpora, l'intero progetto è distribuito con licenza GPL 2.0. Le altre librerie usate (WiFiManager, ArduinoJson, PubSubClient) non fanno parte del repository.
+l firmware include Pushover.cpp/.h, derivati dalla libreria [Pushover di ArduinoHannover](https://github.com/ArduinoHannover/Pushover), distribuita con licenza GPL 2.0 e adattata per questo progetto  (vedi [note](docs/LIMITI_E_PROBLEMI_NOTI.md#origine-della-libreria-pushover)). Poiché il firmware completo la incorpora, l'intero progetto è distribuito con licenza GPL 2.0. Le altre librerie usate (WiFiManager, ArduinoJson, PubSubClient) non fanno parte del repository. Le altre librerie usate (WiFiManager, ArduinoJson, PubSubClient) non fanno parte del repository.
 
 ---
 
